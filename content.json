@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796070687911,
+    "updated": 1796070850114,
     "version": 1
   },
   "brand": {
@@ -311,10 +311,10 @@
           "featured": false
         },
         {
-          "name": "Chequeo Integral",
-          "priceUsd": "55",
+          "name": "Perfil Yamdan +",
+          "priceUsd": "29.7",
           "price": "",
-          "includes": "Cuadro hemático\nPerfil lipídico completo\nGlucosa y HbA1c\nFunción renal y hepática\nTSH\nParcial de orina",
+          "includes": "Hematología Completa\nPlaquetas\nGlicemia\nPerfil Lipídico\nCreatinina\nUrea\nAcido Urico\nBilirrubina Totales y Fraccionadas\nProteínas Totales y Fraccionadas\nTgo\nTgp\nHierro Sérico\nCalcio Sérico\nFosforo Sérico\nFosfatasa Alcalina \nOrina Parcial \nAdicional Indices de apoyo para que tu medico tratante tenga una mejor vision del caso ",
           "featured": true
         },
         {
