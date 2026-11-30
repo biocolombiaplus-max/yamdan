@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796054779689,
+    "updated": 1796068171375,
     "version": 1
   },
   "brand": {
@@ -8,24 +8,24 @@
     "short": "Yamdan",
     "tagline": "Centro Clínico",
     "logo": "assets/img/logo-yamdan.png",
-    "logoHeader": 50,
-    "logoHero": 150,
+    "logoHeader": 64,
+    "logoHero": 184,
     "logoHeroShow": true,
     "logoHeroAlign": "left",
     "logoHeroPos": "top",
     "logoHeroCard": true,
-    "primary": "#0f2f8f",
-    "accent": "#1e9b34",
+    "primary": "#0f8f18",
+    "accent": "#4e4f50",
     "highlight": "#f26a1c",
-    "phone": "+58 412 000 0000",
-    "whatsapp": "584120000000",
-    "email": "contacto@yamdan.com",
-    "address": "Dirección del Centro Clínico Yamdan, Ciudad, Venezuela",
+    "phone": "+58 4125320880",
+    "whatsapp": "584125320880",
+    "email": "cciyamdan",
+    "address": "Av. Francisco de Loreto Centro Comercial Loreto, Local 8, La Victoria Edo. Aragua",
     "facebook": "",
     "instagram": "",
     "tiktok": "",
-    "rif": "",
-    "legend": "Bioanálisis clínico con precisión, ética y calidez humana"
+    "rif": "J504473618",
+    "legend": "Laboratorio clínico con precisión, ética y calidez humana, contamos con Odontología especializada. "
   },
   "results": {
     "mode": "biosoft",
