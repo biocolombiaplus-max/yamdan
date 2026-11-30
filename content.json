@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796070063417,
+    "updated": 1796070367553,
     "version": 1
   },
   "brand": {
@@ -210,13 +210,13 @@
       "visible": true,
       "eyebrow": "Nosotros",
       "title": "Ciencia, ética y compromiso al servicio de su salud",
-      "text": "Centro Clínico Yamdan C.A. es un laboratorio clínico comprometido con la exactitud de cada resultado. Combinamos equipos automatizados de última generación, procesos estandarizados y un equipo humano que entiende que detrás de cada muestra hay una persona y una familia.",
+      "text": "Centro Clínico Yamdan C.A. es un laboratorio clínico comprometido con la exactitud de cada resultado. Combinamos equipos automatizados de última generación, procesos estandarizados y un equipo humano que entiende que detrás de cada muestra hay una persona y un nivel de compromiso con ella y su familia.",
       "image": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80",
       "imageMode": "frame",
       "gallery": [],
       "overlay": 60,
-      "mission": "Brindar resultados confiables y oportunos que apoyen decisiones médicas acertadas, con un trato cálido y humano.",
-      "vision": "Ser el centro clínico de referencia en la región por su calidad, innovación y compromiso con la salud de cada paciente.",
+      "mission": "Brindar resultados confiables y oportunos que apoyen decisiones médicas acertadas, dentro del cuadro de evaluación que atraviese nuestro paciente con un trato cálido y humano.",
+      "vision": "Ser el centro clínico de referencia en la región por su calidad, innovación y compromiso con la salud de cada paciente, crecer cada vez más y buscar siempre la modernización y estandarización de nuestros procesos.",
       "items": [
         {
           "text": "Equipos automatizados de última generación"
@@ -229,6 +229,9 @@
         },
         {
           "text": "Registrados ante el Ministerio del Poder Popular para la Salud"
+        },
+        {
+          "text": "Odontologia familiar"
         }
       ]
     },
