@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796068605146,
+    "updated": 1796069478038,
     "version": 1
   },
   "brand": {
@@ -81,24 +81,34 @@
       "visible": true,
       "items": [
         {
-          "value": "10",
-          "suffix": "+",
-          "label": "Años de experiencia"
-        },
-        {
-          "value": "300",
+          "value": "340",
           "suffix": "+",
           "label": "Pruebas disponibles"
         },
         {
-          "value": "50",
-          "suffix": "k",
-          "label": "Pacientes atendidos"
+          "value": "18",
+          "suffix": "+",
+          "label": "Años de experiencia"
         },
         {
-          "value": "99.8",
+          "value": "60",
+          "suffix": "Mil  Ultimos 5 Años.",
+          "label": "Pacientes Atendidos"
+        },
+        {
+          "value": "98.6",
           "suffix": "%",
-          "label": "Precisión analítica"
+          "label": "Precisión Analítica"
+        },
+        {
+          "value": "4",
+          "suffix": "%",
+          "label": "Desviación Estándar"
+        },
+        {
+          "value": "3",
+          "suffix": "%",
+          "label": "Análisis interno de diferencia de Resultados vs Laboratorios de monitoreo"
         }
       ]
     },
