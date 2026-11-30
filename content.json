@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796069478038,
+    "updated": 1796069806314,
     "version": 1
   },
   "brand": {
@@ -190,6 +190,12 @@
           "icon": "home",
           "title": "Toma a domicilio",
           "text": "Nuestro personal va hasta su hogar o empresa con total bioseguridad.",
+          "image": ""
+        },
+        {
+          "icon": "heart",
+          "title": "Biopsias & Citologias",
+          "text": "Procesamos Gran variedad de estudios patológicos a diferentes tipos de muestras, citologías. garantizando resultados precisos con el mejor equipo aliado.",
           "image": ""
         }
       ]
