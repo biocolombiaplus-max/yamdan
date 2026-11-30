@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796070850114,
+    "updated": 1796070990521,
     "version": 1
   },
   "brand": {
@@ -330,7 +330,7 @@
       "visible": true,
       "eyebrow": "Servicio a domicilio",
       "title": "Llevamos el laboratorio hasta su puerta",
-      "text": "Ideal para adultos mayores, pacientes con movilidad reducida, niños y empresas. Agende su toma de muestra en casa u oficina con los mismos estándares de calidad de nuestra sede.",
+      "text": "Ideal para adultos mayores, pacientes con movilidad reducida, niños y empresas. Agende su toma de muestra en casa u oficina con los mismos estándares de calidad de nuestra sede, garantizando la preservación y el cuidado necesario hasta llegar a las instalaciones.\n\nUn punto clave al momento de no poder trasladarse a las instalaciones contando con un valor añadido por tu comodidad.",
       "cta": "Agendar toma a domicilio",
       "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
       "imageMode": "frame",
