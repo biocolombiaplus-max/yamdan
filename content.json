@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796069806314,
+    "updated": 1796070063417,
     "version": 1
   },
   "brand": {
@@ -196,6 +196,12 @@
           "icon": "heart",
           "title": "Biopsias & Citologias",
           "text": "Procesamos Gran variedad de estudios patológicos a diferentes tipos de muestras, citologías. garantizando resultados precisos con el mejor equipo aliado.",
+          "image": ""
+        },
+        {
+          "icon": "star",
+          "title": "Odontología ",
+          "text": "Contamos con una excelente atención y diagnóstico, que permiten cuidar algo tan preciado como tu sonrisa y la salud bucal de la mano de nuestra odontóloga estrella, contamos con exodoncias, endodoncias, limpiezas con ultrasonido, restauraciones y mucho mas. ",
           "image": ""
         }
       ]
