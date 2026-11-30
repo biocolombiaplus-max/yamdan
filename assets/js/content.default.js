@@ -7,7 +7,7 @@ window.DEFAULT_CONTENT = {
     name: 'Centro Clínico Yamdan C.A.',
     short: 'Yamdan',
     tagline: 'Centro Clínico',
-    logo: 'assets/img/logo-yamdan.webp',
+    logo: 'assets/img/logo-yamdan.png',
     logoHeader: 50,
     logoHero: 150,
     logoHeroShow: true,
@@ -42,7 +42,7 @@ window.DEFAULT_CONTENT = {
   sections: {
     hero: {
       visible: true,
-      eyebrow: 'Resultados confiables · Atención humana',
+      eyebrow: 'Laboratorio clínico de confianza',
       title: 'Diagnósticos precisos, atención cercana y resultados en línea',
       subtitle: 'En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia.',
       cta1: 'Consultar resultados',

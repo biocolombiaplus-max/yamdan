@@ -33,6 +33,8 @@
     if (!c || !c.sections) return c;
     fixStrings(c.sections);
     if (c.brand && typeof c.brand.address === 'string') fixStrings({ a: c.brand }); // dirección
+    // Logo Yamdan: versión PNG (la WebP no cargaba en algunos iPhone)
+    if (c.brand && /assets\/img\/logo-yamdan\.webp/.test(c.brand.logo || '')) c.brand.logo = 'assets/img/logo-yamdan.png';
 
     var S = c.sections;
     // Convenios: sin EPS / IPS / medicina prepagada (términos de Colombia)
