@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796070367553,
+    "updated": 1796070687911,
     "version": 1
   },
   "brand": {
@@ -304,10 +304,10 @@
       "overlay": 60,
       "items": [
         {
-          "name": "Chequeo Básico",
-          "priceUsd": "25",
+          "name": "Perfil 20 Basico",
+          "priceUsd": "19.9",
           "price": "",
-          "includes": "Cuadro hemático\nGlucosa\nParcial de orina\nCreatinina",
+          "includes": "Hematología Completa\nPlaquetas\nGlicemia\nPerfil Lipídico\nCreatinina\nUrea\nAcido Urico\nBilirrubina Totales y Fraccionadas\nProteínas Totales y Fraccionadas\nTgo\nTgp",
           "featured": false
         },
         {
