@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796239856999,
+    "updated": 1796240049295,
     "version": 1
   },
   "brand": {
@@ -241,7 +241,7 @@
     "quality": {
       "visible": true,
       "eyebrow": "Por qué elegirnos",
-      "title": "Estándares de clase mundial",
+      "title": "Estándares de Clase Mundial",
       "subtitle": "Cada proceso está diseñado para garantizar exactitud, seguridad y la mejor experiencia del paciente.",
       "image": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=80",
       "imageMode": "background",
@@ -396,7 +396,7 @@
       "items": [
         {
           "name": "Mindray",
-          "logo": "uploads/b9903e84c730f69ee7b0.webp"
+          "logo": "https://static-data2.manualslib.com/brand/f1e/22466/mindray-logo.png"
         },
         {
           "name": "Empresas aliadas",
