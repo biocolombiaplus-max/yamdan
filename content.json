@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796235549773,
+    "updated": 1796235777324,
     "version": 1
   },
   "brand": {
@@ -496,11 +496,11 @@
         },
         {
           "q": "¿Cuánto tardan los resultados?",
-          "a": "La mayoría de exámenes de rutina están listos el mismo día. Pruebas especiales pueden tardar de 2 a 8 días."
+          "a": "La mayoría de exámenes de rutina están listos el mismo día. Pruebas especiales pueden tardar de 2 a 6 días segun sea el caso y el examen a procesar."
         },
         {
           "q": "¿Trabajan con seguros o empresas?",
-          "a": "Sí, tenemos convenios con aseguradoras (HCM) y empresas. Consúltenos para verificar su cobertura."
+          "a": " Por el momento no trabajamos con seguros, el paciente puede entregar la factura que proporcionamos si su seguro permite rembolsos."
         },
         {
           "q": "¿Qué medios de pago aceptan?",
