@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796227901627,
+    "updated": 1796228051177,
     "version": 1
   },
   "brand": {
@@ -329,9 +329,16 @@
         },
         {
           "name": "Perfil Pre-Operatorio",
-          "priceUsd": "0",
+          "priceUsd": "17.5",
           "price": "",
-          "includes": "Hematologia Completa\nGrupo Sanguíneo y Factor Rh\n HIV 3.0 - 1/2\nVDRL\nTiempo de Protrombina (PT)\nTiempo de Tromboplastina (PTT)\nGlicemia Basal\n Urea\n Creatinina\n\n$17,50",
+          "includes": "Hematologia Completa\nGrupo Sanguíneo y Factor Rh\n HIV 3.0 - 1/2\nVDRL\nTiempo de Protrombina (PT)\nTiempo de Tromboplastina (PTT)\nGlicemia Basal\n Urea\n Creatinina",
+          "featured": false
+        },
+        {
+          "name": "Perfil Hepático",
+          "priceUsd": "17.5",
+          "price": "",
+          "includes": "AST/TGO\nALT/TGP\nProteínas Totales y Fraccionadas\nBilirrubina Total y Fraccionada\nHematología Completa\nFosfatasa Alcalina\nOrina Parcial",
           "featured": false
         }
       ]
