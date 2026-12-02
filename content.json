@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796249111078,
+    "updated": 1796249711254,
     "version": 1
   },
   "brand": {
@@ -433,7 +433,7 @@
         },
         {
           "name": "Dra. Albania Moreno / Médico Cardiólogo",
-          "role": "0424 - 3210717",
+          "role": "0424 - 321.07.17",
           "photo": "uploads/112da0d9c46222bdf383.webp"
         },
         {
@@ -521,6 +521,11 @@
         {
           "name": "Laura M.",
           "text": "Instalaciones muy limpias y modernas. Me explicaron todo con mucha paciencia. ¡Recomendados!",
+          "rating": "5"
+        },
+        {
+          "name": "Jhonny G",
+          "text": "Dios les bendiga grandemente ya esta mejor gracias a Dios.",
           "rating": "5"
         }
       ]
