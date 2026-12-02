@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796226932179,
+    "updated": 1796227122234,
     "version": 1
   },
   "brand": {
@@ -94,7 +94,7 @@
           "label": "Años de experiencia"
         },
         {
-          "value": "60",
+          "value": "+ 40",
           "suffix": "Mil  Ultimos 5 Años.",
           "label": "Pacientes Atendidos"
         },
@@ -112,6 +112,11 @@
           "value": "3",
           "suffix": "%",
           "label": "Análisis interno de diferencia de Resultados vs Laboratorios de monitoreo"
+        },
+        {
+          "value": "17",
+          "suffix": " años",
+          "label": "Experiencia en el  Ramo"
         }
       ]
     },
