@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796235241940,
+    "updated": 1796235549773,
     "version": 1
   },
   "brand": {
@@ -470,6 +470,10 @@
         {
           "title": "Urocultivo y Antibiograma",
           "text": "Es un examen relacionado con el area de bacteriologia, que amerita la toma de muestra como una orina parcial, con la diferencia que debe colocarse el envase dentro de un ambiente frio en otro pote, con hielo por los lados.\n\nEl estudio tiene una duracion de 3 a 6 dias.\n\nDebe evitar realizar este estudio si esta bajo tratamiento de antibioticos, lo ideal es esperar 7 dias luego de acabar la toma del mismo."
+        },
+        {
+          "title": "Biopsias Varias ",
+          "text": "Cada biopsia debe venir con su recipe & indicaciones del medico, bajo la responsabilidad y preservacion adecuada al momento de la toma, hasta llegar a nuestro laboratorio y ser verificada.\n\nEstos estudios son complejos y ameritan lapsos diferentes para entregar el informe."
         }
       ]
     },
