@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796227122234,
+    "updated": 1796227901627,
     "version": 1
   },
   "brand": {
@@ -89,11 +89,6 @@
           "label": "Pruebas disponibles"
         },
         {
-          "value": "18",
-          "suffix": "+",
-          "label": "Años de experiencia"
-        },
-        {
           "value": "+ 40",
           "suffix": "Mil  Ultimos 5 Años.",
           "label": "Pacientes Atendidos"
@@ -147,7 +142,7 @@
       "visible": true,
       "eyebrow": "Servicios",
       "title": "Un portafolio diagnóstico completo",
-      "subtitle": "Más de 300 pruebas con estándares internacionales de calidad y tiempos de entrega competitivos.",
+      "subtitle": "Más de 340 pruebas con estándares internacionales de calidad y tiempos de entrega competitivos.",
       "image": "",
       "imageMode": "none",
       "overlay": 60,
@@ -326,10 +321,17 @@
           "featured": true
         },
         {
-          "name": "Chequeo Ejecutivo",
-          "priceUsd": "85",
+          "name": "Perfil Tiroideo",
+          "priceUsd": "25",
           "price": "",
-          "includes": "Todo el chequeo integral\nPSA o perfil hormonal\nÁcido úrico\nVitamina D\nCoprológico",
+          "includes": "Hormona Estimulante de Tiroides (TSH), \nT3 Total\nT3 Libre\nT4 Libre\nT4 Total",
+          "featured": false
+        },
+        {
+          "name": "Perfil Pre-Operatorio",
+          "priceUsd": "0",
+          "price": "",
+          "includes": "Hematologia Completa\nGrupo Sanguíneo y Factor Rh\n HIV 3.0 - 1/2\nVDRL\nTiempo de Protrombina (PT)\nTiempo de Tromboplastina (PTT)\nGlicemia Basal\n Urea\n Creatinina\n\n$17,50",
           "featured": false
         }
       ]
