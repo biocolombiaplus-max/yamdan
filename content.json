@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796233542701,
+    "updated": 1796235044629,
     "version": 1
   },
   "brand": {
@@ -453,7 +453,7 @@
       "items": [
         {
           "title": "Glucosa y perfil lipídico",
-          "text": "Ayuno de 8 a 12 horas. Se recomienda tomar agua. Evite comidas grasas y alcohol la noche anterior."
+          "text": "Ayuno de 8 a 12 horas. Se recomienda tomar agua antes de venir a la toma de muestra. Evite comidas grasas y alcohol la noche anterior."
         },
         {
           "title": "Parcial de orina",
@@ -464,8 +464,8 @@
           "text": "Muestra reciente en recipiente limpio y seco. No mezclar con orina. Entregar el mismo día dentro de las 2  primeras  horas.\n\nEvita ciertos medicamentos que puedan alterar la muestra, como Pepto Bismol, Maalox, aceite mineral, antiácidos o Kaopectate,  supositorios y pospone la recolección si recientemente ocurrio aldo de lo anterior."
         },
         {
-          "title": "Pruebas hormonales",
-          "text": "Algunas requieren horario o día específico del ciclo. Consulte con nuestro personal."
+          "title": "Pruebas Hormonales",
+          "text": "Algunas requieren horario o día específico del ciclo, lo mas adecuado es consultar  con su medico alguna necesidad para la prueba hormonales indicadas y verificar con nuestro personal la informacion necesaria antes de la toma de muestra."
         }
       ]
     },
