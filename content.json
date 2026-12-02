@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796249788949,
+    "updated": 1796250867271,
     "version": 1
   },
   "brand": {
@@ -61,9 +61,9 @@
       "subtitle": "En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia, donde cada resultado y cada número es verificado, validado y auditado.",
       "cta1": "Consultar Resultados",
       "cta2": "Agendar por WhatsApp",
-      "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1920&q=80",
+      "image": "uploads/e5e172ae33cdef19a48c.webp",
       "imageMode": "background",
-      "overlay": 70,
+      "overlay": 55,
       "textAlign": "left",
       "items": [
         {
