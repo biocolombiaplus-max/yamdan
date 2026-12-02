@@ -1,18 +1,18 @@
 {
   "meta": {
-    "updated": 1796070990521,
+    "updated": 1796226932179,
     "version": 1
   },
   "brand": {
     "name": "Centro Clínico Yamdan C.A.",
     "short": "Yamdan",
-    "tagline": "Centro Clínico",
-    "logo": "assets/img/logo-yamdan.png",
-    "logoHeader": 64,
-    "logoHero": 184,
+    "tagline": "Centro Clínico Yamdan C.A",
+    "logo": "uploads/6e1a56cb61035c3ed97f.webp",
+    "logoHeader": 60,
+    "logoHero": 180,
     "logoHeroShow": true,
     "logoHeroAlign": "left",
-    "logoHeroPos": "top",
+    "logoHeroPos": "side",
     "logoHeroCard": true,
     "primary": "#0f8f18",
     "accent": "#4e4f50",
@@ -47,9 +47,9 @@
     "home",
     "team",
     "partners",
-    "testimonials",
     "prep",
     "faq",
+    "testimonials",
     "location",
     "contact"
   ],
@@ -58,13 +58,13 @@
       "visible": true,
       "eyebrow": "Resultados confiables · Atención humana",
       "title": "Diagnósticos precisos, atención cercana y resultados en línea",
-      "subtitle": "En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia.",
-      "cta1": "Consultar resultados",
+      "subtitle": "En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia, donde cada resultado y cada número es verificado, validado y auditado.",
+      "cta1": "Consultar Resultados",
       "cta2": "Agendar por WhatsApp",
       "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1920&q=80",
       "imageMode": "background",
       "overlay": 70,
-      "textAlign": "left",
+      "textAlign": "center",
       "items": [
         {
           "text": "Resultados en línea 24/7"
@@ -74,6 +74,9 @@
         },
         {
           "text": "Control de calidad certificado"
+        },
+        {
+          "text": "Calidad Garantizada"
         }
       ]
     },
