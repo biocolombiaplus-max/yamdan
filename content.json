@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796243364470,
+    "updated": 1796249111078,
     "version": 1
   },
   "brand": {
@@ -56,15 +56,15 @@
   "sections": {
     "hero": {
       "visible": true,
-      "eyebrow": "Resultados confiables · Atención humana",
-      "title": "Diagnósticos precisos, atención cercana y resultados en línea",
+      "eyebrow": "COMPROMETIDOS CON TU SALUD...",
+      "title": "Diagnósticos precisos, atención cercana y resultados en línea\n\n\n\nResultados Confiables · Atención Humana",
       "subtitle": "En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia, donde cada resultado y cada número es verificado, validado y auditado.",
       "cta1": "Consultar Resultados",
       "cta2": "Agendar por WhatsApp",
       "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1920&q=80",
       "imageMode": "background",
       "overlay": 70,
-      "textAlign": "center",
+      "textAlign": "left",
       "items": [
         {
           "text": "Resultados en línea 24/7"
@@ -86,7 +86,7 @@
         {
           "value": "340",
           "suffix": "+",
-          "label": "Pruebas disponibles"
+          "label": "Pruebas Disponibles"
         },
         {
           "value": "+ 40",
@@ -112,6 +112,36 @@
           "value": "17",
           "suffix": " años",
           "label": "Experiencia en el  Ramo"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Electroquimioluminiscencia"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Colorimetria Automatizada"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Turbidimetria"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Elisa Automatizada"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Cineticos"
+        },
+        {
+          "value": "Método",
+          "suffix": "",
+          "label": "Bacteriología con Concentración mínima Inhibitoria"
         }
       ]
     },
@@ -141,7 +171,7 @@
     "services": {
       "visible": true,
       "eyebrow": "Servicios",
-      "title": "Un portafolio diagnóstico completo",
+      "title": "Un Portafolio Diagnóstico Completo",
       "subtitle": "Más de 340 pruebas con estándares internacionales de calidad y tiempos de entrega competitivos.",
       "image": "",
       "imageMode": "none",
@@ -213,8 +243,8 @@
       "visible": true,
       "eyebrow": "Nosotros",
       "title": "Ciencia, ética y compromiso al servicio de su salud",
-      "text": "Centro Clínico Yamdan C.A. es un laboratorio clínico comprometido con la exactitud de cada resultado. Combinamos equipos automatizados de última generación, procesos estandarizados y un equipo humano que entiende que detrás de cada muestra hay una persona y un nivel de compromiso con ella y su familia.",
-      "image": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80",
+      "text": "En Centro Clínico Yamdan C.A. integramos servicios de laboratorio clínico y odontología bajo un mismo estándar de excelencia y calidez humana. Nos comprometemos con la máxima exactitud en cada diagnóstico, combinando equipos automatizados de última generación con procesos rigurosamente estandarizados. Más allá de la tecnología, nuestro mayor valor es un equipo de profesionales que entiende que detrás de cada muestra y consulta hay una persona, brindando una atención cercana y dedicada a cuidar tu salud y la de toda tu familia.",
+      "image": "uploads/35d6f677a7a8dcd62cfe.webp",
       "imageMode": "frame",
       "gallery": [],
       "overlay": 60,
@@ -235,6 +265,9 @@
         },
         {
           "text": "Odontologia familiar"
+        },
+        {
+          "text": "Odontologia explorativa con tegnologia de camara intraoral"
         }
       ]
     },
@@ -243,29 +276,29 @@
       "eyebrow": "Por qué elegirnos",
       "title": "Estándares de Clase Mundial",
       "subtitle": "Cada proceso está diseñado para garantizar exactitud, seguridad y la mejor experiencia del paciente.",
-      "image": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=80",
-      "imageMode": "background",
-      "overlay": 85,
+      "image": "uploads/f14814a896ce0afe2e84.webp",
+      "imageMode": "frame",
+      "overlay": 30,
       "items": [
         {
           "icon": "award",
           "title": "Calidad certificada",
-          "text": "Participamos en programas de evaluación externa del desempeño y control de calidad diario."
+          "text": "Participamos en monitoreos de evaluación interna y externa del desempeño y control de calidad diario, para el correcto seguimiento de los valores obtenidos en las diferentes pruebas que manejamos a diario."
         },
         {
           "icon": "clock",
           "title": "Resultados rápidos",
-          "text": "La mayoría de pruebas de rutina se entregan el mismo día, disponibles en línea."
+          "text": "La mayoría de pruebas de rutina se entregan el mismo día, disponibles en línea, envios masivos al whassap."
         },
         {
           "icon": "shield",
           "title": "Bioseguridad total",
-          "text": "Material estéril, desechable y protocolos estrictos en cada toma de muestra."
+          "text": "Garantizamos la máxima bioseguridad en cada atención utilizando material 100 % estéril y desechable bajo estrictos protocolos en la toma de muestras. Además, contamos con el respaldo de una empresa especializada en la recolección y disposición final de desechos biológicos, cumpliendo con rigurosas normativas sanitarias para ofrecer un entorno completamente seguro y libre de riesgos para nuestros pacientes, nuestro equipo y la comunidad."
         },
         {
           "icon": "user",
           "title": "Atención humana",
-          "text": "Personal amable, especial cuidado con niños, adultos mayores y pacientes sensibles."
+          "text": "Nuestro equipo humano se caracteriza por su amabilidad, paciencia y vocación de servicio. Brindamos una atención personalizada con especial cuidado, empatía y delicadeza hacia niños, adultos mayores y pacientes sensibles, asegurando que cada visita sea una experiencia tranquila, cómoda y libre de estrés."
         }
       ]
     },
@@ -346,13 +379,13 @@
     "home": {
       "visible": true,
       "eyebrow": "Servicio a domicilio",
-      "title": "Llevamos el laboratorio hasta su puerta",
+      "title": "Llevamos el Laboratorio hasta su puerta",
       "text": "Ideal para adultos mayores, pacientes con movilidad reducida, niños y empresas. Agende su toma de muestra en casa u oficina con los mismos estándares de calidad de nuestra sede, garantizando la preservación y el cuidado necesario hasta llegar a las instalaciones.\n\nUn punto clave al momento de no poder trasladarse a las instalaciones contando con un valor añadido por tu comodidad.",
       "cta": "Agendar toma a domicilio",
-      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
+      "image": "uploads/ae4dbed679bc047e7f98.webp",
       "imageMode": "frame",
       "gallery": [],
-      "overlay": 60
+      "overlay": 30
     },
     "team": {
       "visible": true,
@@ -366,47 +399,52 @@
         {
           "name": "Lcda. Doris Rada",
           "role": "Bioanalista / Controles de Calidad",
-          "photo": "uploads/827e37a613c492b2aa67.webp"
+          "photo": "uploads/aab8db13e4d481a2c13f.webp"
         },
         {
           "name": "Lcda. Andrea Perez",
           "role": "Bioanalista / Calibraciones y soporte",
-          "photo": "uploads/827e37a613c492b2aa67.webp"
+          "photo": "uploads/7944b7045a394ef2a5e1.webp"
         },
         {
           "name": "Od. Amaleoy Rondon",
           "role": "Odontologia / Protesis / Endodoncias / Exodoncias  y +",
-          "photo": "uploads/827e37a613c492b2aa67.webp"
+          "photo": "uploads/c0365fc2926a1752c853.webp"
         },
         {
           "name": "Yamily Lopez",
-          "role": "Sub Gerente / Atencion y Soporte ",
-          "photo": "uploads/827e37a613c492b2aa67.webp"
+          "role": "Sub Gerente / Atencion / Soporte / Calidad",
+          "photo": "uploads/e5a50c8fdf83ae34ca7c.webp"
         },
         {
           "name": "Daniel Pacheco",
-          "role": "Gerente General",
-          "photo": "uploads/827e37a613c492b2aa67.webp"
+          "role": "Gerente General / Analisis / Operatividad",
+          "photo": "uploads/15ceb4c16856a0cd52d4.webp"
         },
         {
-          "name": "Dra. Fredchely Salcedo",
-          "role": "Médico Cardiólogo",
-          "photo": ""
+          "name": "Dra. Fredchely Salcedo / Médico Cardiólogo",
+          "role": "0412 - 836.63.80",
+          "photo": "uploads/7fbfd6d946e6340ec1a8.webp"
         },
         {
-          "name": "Dra. Maria J Cordoba",
-          "role": "Médico Internista",
-          "photo": ""
+          "name": "Dra. Maria J Cordoba / Médico Internista",
+          "role": "0414 - 345.56.86",
+          "photo": "uploads/89cd362c9064ec6f90ec.webp"
         },
         {
-          "name": "Dra. Albania Moreno",
-          "role": "Médico Cardiólogo",
-          "photo": ""
+          "name": "Dra. Albania Moreno / Médico Cardiólogo",
+          "role": "0424 - 3210717",
+          "photo": "uploads/112da0d9c46222bdf383.webp"
         },
         {
-          "name": "Dra. Bianny Figueira",
-          "role": "Médico Internista  / Nefrólogo",
-          "photo": "0424 - 3042819"
+          "name": "Dra. Bianny Figueira Médico Internista  / Nefrólogo",
+          "role": "0424 - 304.28.19",
+          "photo": "uploads/72bcc4bc62ade05e60c8.webp"
+        },
+        {
+          "name": "Dra. Doris Garcia / Gineco Obstetra",
+          "role": "0412 - 354.11.66",
+          "photo": "uploads/22fc8ed6b7960e368e57.webp"
         }
       ]
     },
