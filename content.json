@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796240441615,
+    "updated": 1796240901229,
     "version": 1
   },
   "brand": {
@@ -356,7 +356,7 @@
     },
     "team": {
       "visible": true,
-      "eyebrow": "Nuestro equipo",
+      "eyebrow": "Nuestro equipo y Reconmendaciones Medicas",
       "title": "Profesionales que inspiran confianza",
       "subtitle": "",
       "image": "",
@@ -364,23 +364,33 @@
       "overlay": 60,
       "items": [
         {
-          "name": "Dra. Nombre Apellido",
-          "role": "Bioanalista · Directora científica",
+          "name": "Lcda. Doris Rada",
+          "role": "Bioanalista / Controles de Calidad",
+          "photo": ""
+        },
+        {
+          "name": "Lcda. Andrea Perez",
+          "role": "Bioanalista / Calibraciones y soporte",
+          "photo": ""
+        },
+        {
+          "name": "Od. Amaleoy Rondon",
+          "role": "Odontologia / Protesis / Endodoncias / Exodoncias  y +",
+          "photo": ""
+        },
+        {
+          "name": "Yamily Lopez",
+          "role": "Sub Gerente / Atencion y Soporte ",
+          "photo": ""
+        },
+        {
+          "name": "Daniel Pacheco",
+          "role": "Gerente General",
           "photo": ""
         },
         {
           "name": "Nombre Apellido",
-          "role": "Bioanalista · Control de calidad",
-          "photo": ""
-        },
-        {
-          "name": "Nombre Apellido",
-          "role": "Auxiliar de laboratorio",
-          "photo": ""
-        },
-        {
-          "name": "Nombre Apellido",
-          "role": "Atención al paciente",
+          "role": "Cargo",
           "photo": ""
         }
       ]
