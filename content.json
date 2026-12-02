@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796235044629,
+    "updated": 1796235241940,
     "version": 1
   },
   "brand": {
@@ -466,6 +466,10 @@
         {
           "title": "Pruebas Hormonales",
           "text": "Algunas requieren horario o día específico del ciclo, lo mas adecuado es consultar  con su medico alguna necesidad para la prueba hormonales indicadas y verificar con nuestro personal la informacion necesaria antes de la toma de muestra."
+        },
+        {
+          "title": "Urocultivo y Antibiograma",
+          "text": "Es un examen relacionado con el area de bacteriologia, que amerita la toma de muestra como una orina parcial, con la diferencia que debe colocarse el envase dentro de un ambiente frio en otro pote, con hielo por los lados.\n\nEl estudio tiene una duracion de 3 a 6 dias.\n\nDebe evitar realizar este estudio si esta bajo tratamiento de antibioticos, lo ideal es esperar 7 dias luego de acabar la toma del mismo."
         }
       ]
     },
