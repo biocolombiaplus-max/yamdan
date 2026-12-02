@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796240049295,
+    "updated": 1796240377399,
     "version": 1
   },
   "brand": {
@@ -396,18 +396,34 @@
       "items": [
         {
           "name": "Mindray",
-          "logo": "https://static-data2.manualslib.com/brand/f1e/22466/mindray-logo.png"
-        },
-        {
-          "name": "Empresas aliadas",
           "logo": ""
         },
         {
-          "name": "Centros médicos",
+          "name": "Cromatest",
           "logo": ""
         },
         {
-          "name": "Convenios corporativos",
+          "name": "Monlab",
+          "logo": ""
+        },
+        {
+          "name": "Bioclin",
+          "logo": ""
+        },
+        {
+          "name": "Winner Lab.",
+          "logo": ""
+        },
+        {
+          "name": "Acro diagnostics",
+          "logo": ""
+        },
+        {
+          "name": "Artron",
+          "logo": ""
+        },
+        {
+          "name": "Citec",
           "logo": ""
         }
       ]
