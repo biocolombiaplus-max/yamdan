@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796228051177,
+    "updated": 1796231976231,
     "version": 1
   },
   "brand": {
@@ -505,7 +505,7 @@
       "eyebrow": "Cómo llegar",
       "title": "Visítenos",
       "subtitle": "Estamos ubicados en una zona de fácil acceso, con parqueadero cercano.",
-      "mapUrl": "",
+      "mapUrl": "https://www.google.com/maps/place/10%C2%B013'35.3%22N+67%C2%B020'03.4%22W/@10.22647,-67.3368503,17z/data=!3m1!4b1!4m4!3m3!8m2!3d10.22647!4d-67.3342754?hl=es&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
       "image": "",
       "imageMode": "none",
       "overlay": 60,
