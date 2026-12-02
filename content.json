@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796240377399,
+    "updated": 1796240441615,
     "version": 1
   },
   "brand": {
@@ -424,6 +424,14 @@
         },
         {
           "name": "Citec",
+          "logo": ""
+        },
+        {
+          "name": "EvanCare",
+          "logo": ""
+        },
+        {
+          "name": "Medinic Serie",
           "logo": ""
         }
       ]
