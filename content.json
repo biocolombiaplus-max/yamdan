@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796240901229,
+    "updated": 1796243364470,
     "version": 1
   },
   "brand": {
@@ -366,32 +366,47 @@
         {
           "name": "Lcda. Doris Rada",
           "role": "Bioanalista / Controles de Calidad",
-          "photo": ""
+          "photo": "uploads/827e37a613c492b2aa67.webp"
         },
         {
           "name": "Lcda. Andrea Perez",
           "role": "Bioanalista / Calibraciones y soporte",
-          "photo": ""
+          "photo": "uploads/827e37a613c492b2aa67.webp"
         },
         {
           "name": "Od. Amaleoy Rondon",
           "role": "Odontologia / Protesis / Endodoncias / Exodoncias  y +",
-          "photo": ""
+          "photo": "uploads/827e37a613c492b2aa67.webp"
         },
         {
           "name": "Yamily Lopez",
           "role": "Sub Gerente / Atencion y Soporte ",
-          "photo": ""
+          "photo": "uploads/827e37a613c492b2aa67.webp"
         },
         {
           "name": "Daniel Pacheco",
           "role": "Gerente General",
+          "photo": "uploads/827e37a613c492b2aa67.webp"
+        },
+        {
+          "name": "Dra. Fredchely Salcedo",
+          "role": "Médico Cardiólogo",
           "photo": ""
         },
         {
-          "name": "Nombre Apellido",
-          "role": "Cargo",
+          "name": "Dra. Maria J Cordoba",
+          "role": "Médico Internista",
           "photo": ""
+        },
+        {
+          "name": "Dra. Albania Moreno",
+          "role": "Médico Cardiólogo",
+          "photo": ""
+        },
+        {
+          "name": "Dra. Bianny Figueira",
+          "role": "Médico Internista  / Nefrólogo",
+          "photo": "0424 - 3042819"
         }
       ]
     },
