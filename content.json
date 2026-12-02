@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796235777324,
+    "updated": 1796238413634,
     "version": 1
   },
   "brand": {
@@ -504,7 +504,7 @@
         },
         {
           "q": "¿Qué medios de pago aceptan?",
-          "a": "Bolívares y dólares en efectivo, pago móvil, transferencias y tarjetas de débito y crédito."
+          "a": "Bolívares y dólares en efectivo, pago móvil, transferencias, sistema de cuotas CASHEA."
         }
       ]
     },
