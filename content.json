@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796238582673,
+    "updated": 1796239856999,
     "version": 1
   },
   "brand": {
@@ -387,20 +387,16 @@
     },
     "partners": {
       "visible": true,
-      "eyebrow": "Convenios",
-      "title": "Atendemos a sus aseguradoras y empresas aliadas",
+      "eyebrow": "Marcas y Respaldo en materiales de trabajo",
+      "title": "Uso de Reactivos de Primer Nivel",
       "subtitle": "",
       "image": "",
       "imageMode": "none",
       "overlay": 60,
       "items": [
         {
-          "name": "Seguros HCM",
-          "logo": ""
-        },
-        {
-          "name": "Pólizas de salud",
-          "logo": ""
+          "name": "Mindray",
+          "logo": "uploads/b9903e84c730f69ee7b0.webp"
         },
         {
           "name": "Empresas aliadas",
