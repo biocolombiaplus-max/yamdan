@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796238413634,
+    "updated": 1796238582673,
     "version": 1
   },
   "brand": {
@@ -505,6 +505,10 @@
         {
           "q": "¿Qué medios de pago aceptan?",
           "a": "Bolívares y dólares en efectivo, pago móvil, transferencias, sistema de cuotas CASHEA."
+        },
+        {
+          "q": "¿Se debe cancelar los estudios  el mismo dia?",
+          "a": "Todos los estudios de laboratorio clinico en general se cancelan el mismo dia al momento de su atencion en caja, los tratamientos odontologicos pudieran ser adecuados por sus citas de atencion."
         }
       ]
     },
