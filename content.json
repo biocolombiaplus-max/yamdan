@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1796231976231,
+    "updated": 1796232117599,
     "version": 1
   },
   "brand": {
@@ -512,15 +512,15 @@
       "items": [
         {
           "day": "Lunes a viernes",
-          "hours": "6:00 a.m. – 6:00 p.m."
+          "hours": "7:30 a.m. – 3:30 p.m."
         },
         {
           "day": "Sábados",
-          "hours": "6:30 a.m. – 1:00 p.m."
+          "hours": "7:30 a.m. – 1:00 p.m."
         },
         {
           "day": "Domingos y festivos",
-          "hours": "Toma a domicilio con cita"
+          "hours": "7:30 a.m  - 1:00 p.m"
         }
       ]
     },
