@@ -794,9 +794,26 @@
         }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
       };
       $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
+      // La vista previa embebida (iframe) solo es confiable con un dataURL
+      // propio (se convierte a un blob: URL del mismo origen — ver
+      // pdfBlobUrl en biosoft.js). Un pdfUrl real de Firebase Storage es de
+      // OTRO origen: el visor nativo del navegador dentro del iframe puede
+      // quedarse cargando para siempre o mostrarse en negro (bug real
+      // reportado: el paciente veía la vista previa "trabada" y pensaba
+      // que algo estaba mal, aunque "Descargar PDF"/"Abrir en pestaña
+      // nueva" sí funcionaran perfecto, porque esos dos son una
+      // navegación directa, no un iframe). Para ese caso se muestra un
+      // mensaje claro en vez de intentar una vista previa que puede
+      // fallar.
       if (!small) ensurePdf(main).then(function (p) {
         var v = $('#bsViewer'); if (!v) return;
-        v.innerHTML = p ? '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfHref(p) + '#view=FitH"></iframe>' : '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
+        if (p && !/^https?:/i.test(p)) {
+          v.innerHTML = '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfHref(p) + '#view=FitH"></iframe>';
+        } else if (p) {
+          v.innerHTML = '<div class="bs__loading">✅ Tu resultado ya está listo. Usa «Descargar PDF» o «Abrir en pestaña nueva» arriba para verlo.</div>';
+        } else {
+          v.innerHTML = '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
+        }
       });
     }
 
