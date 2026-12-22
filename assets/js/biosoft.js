@@ -94,10 +94,21 @@
     });
   }
 
+  /* El PDF de un resultado puede venir de dos formas (ver
+     biosoft/js/views-reports.js -> publicarResultadoPublico en el repo
+     bioauditoria): pdfUrl (subido a Firebase Storage — el camino de hoy,
+     sin el límite de 1 MiB de Firestore) o pdfDataUrl (embebido en el
+     propio documento, en base64 — el camino de siempre, el único que
+     este archivo conocía). Antes, un resultado publicado SOLO con pdfUrl
+     (ej. un PDF grande de varias páginas) aparecía como "sin PDF" aquí —
+     "No se pudo descargar"/"No se pudo abrir" — aunque sí estuviera
+     publicado y disponible. Se prefiere pdfUrl cuando existen ambos. */
+  function pdfValor(d) { return (d && (d.pdfUrl || d.pdfDataUrl)) || null; }
+
   /* PDF de otra orden del historial del mismo paciente (lectura puntual) */
   function getPdf(codigo) {
     return getDoc('resultadosPublicos/' + encodeURIComponent(String(codigo).toUpperCase()))
-      .then(function (d) { return d && d.pdfDataUrl ? d.pdfDataUrl : null; });
+      .then(pdfValor);
   }
 
   /* Estado por examen (listo/pendiente) y si el informe es parcial o
@@ -107,7 +118,7 @@
      de ESE resultado, nunca de algo que el visitante escriba). */
   function getInfo(codigo) {
     return getDoc('resultadosPublicos/' + encodeURIComponent(String(codigo).toUpperCase()))
-      .then(function (d) { return d ? { estadoGeneral: d.estadoGeneral, examenes: d.examenes, pdfDataUrl: d.pdfDataUrl } : null; });
+      .then(function (d) { return d ? { estadoGeneral: d.estadoGeneral, examenes: d.examenes, pdfUrl: d.pdfUrl, pdfDataUrl: d.pdfDataUrl } : null; });
   }
 
   function findTenantByDomain(host) {
@@ -142,8 +153,19 @@
     return URL.createObjectURL(new Blob([arr], { type: 'application/pdf' }));
   }
 
+  /* El valor que trae getPdf/getInfo/getResult ahora puede ser una URL real
+     de Firebase Storage (https://..., ya lista para usar tal cual — NO es
+     base64, pdfBlobUrl() la corrompería) o, en un resultado publicado antes
+     de que existiera Storage, un dataURL en base64 (el único caso que
+     pdfBlobUrl() sabe convertir). Esta función decide cuál es cuál, para
+     que quien llame (app.js) nunca tenga que saber la diferencia. */
+  function pdfHref(valor) {
+    if (!valor) return null;
+    return /^https?:/i.test(valor) ? valor : pdfBlobUrl(valor);
+  }
+
   window.BIOSOFT = {
     getResult: getResult, getPdf: getPdf, getInfo: getInfo, getSite: getSite, tenantId: tenantId,
-    findTenantByDomain: findTenantByDomain, pdfBlobUrl: pdfBlobUrl
+    findTenantByDomain: findTenantByDomain, pdfBlobUrl: pdfBlobUrl, pdfHref: pdfHref
   };
 })();

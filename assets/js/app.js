@@ -730,7 +730,7 @@
   }
   function showBiosoft(d) {
     // El más reciente de todos (el consultado + su historial) va destacado arriba
-    var todas = [{ codigo: d.codigo, numeroOrden: d.numeroOrden, fechaOrden: d.fechaOrden, pdf: d.pdfDataUrl, estadoGeneral: d.estadoGeneral, examenes: d.examenes }]
+    var todas = [{ codigo: d.codigo, numeroOrden: d.numeroOrden, fechaOrden: d.fechaOrden, pdf: d.pdfUrl || d.pdfDataUrl, estadoGeneral: d.estadoGeneral, examenes: d.examenes }]
       .concat((d.historial || []).map(function (h) { return { codigo: h.codigo, numeroOrden: h.numeroOrden, fechaOrden: h.fechaOrden, pdf: null, estadoGeneral: null, examenes: null }; }));
     todas.sort(function (a, b) { return String(b.fechaOrden || '').localeCompare(String(a.fechaOrden || '')); });
     var main = todas[0], rest = todas.slice(1);
@@ -762,7 +762,7 @@
       var t = b.innerHTML; b.disabled = true; b.textContent = 'Cargando…';
       ensurePdf(e).then(function (p) {
         if (!p) throw new Error('sin_pdf');
-        var a = D.createElement('a'); a.href = window.BIOSOFT.pdfBlobUrl(p); a.download = fileName(e);
+        var a = D.createElement('a'); a.href = window.BIOSOFT.pdfHref(p); a.download = fileName(e);
         D.body.appendChild(a); a.click(); a.remove();
       }).catch(function () { toast('No se pudo descargar este resultado. Intente de nuevo.', 'err'); })
         .then(function () { b.disabled = false; b.innerHTML = t; });
@@ -790,13 +790,13 @@
         var w = window.open('', '_blank');
         ensurePdf(main).then(function (p) {
           if (!p) throw new Error();
-          if (w) w.location.href = window.BIOSOFT.pdfBlobUrl(p); else download(main, $('#bsDown'));
+          if (w) w.location.href = window.BIOSOFT.pdfHref(p); else download(main, $('#bsDown'));
         }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
       };
       $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
       if (!small) ensurePdf(main).then(function (p) {
         var v = $('#bsViewer'); if (!v) return;
-        v.innerHTML = p ? '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfBlobUrl(p) + '#view=FitH"></iframe>' : '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
+        v.innerHTML = p ? '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfHref(p) + '#view=FitH"></iframe>' : '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
       });
     }
 
@@ -806,7 +806,7 @@
     // bloquea el resultado si falla, solo se queda sin el detalle por examen.
     if (main.examenes || main.codigo === d.codigo) { pintar(); return; }
     window.BIOSOFT.getInfo(main.codigo).then(function (info) {
-      if (info) { main.estadoGeneral = info.estadoGeneral; main.examenes = info.examenes; if (info.pdfDataUrl) main.pdf = info.pdfDataUrl; }
+      if (info) { main.estadoGeneral = info.estadoGeneral; main.examenes = info.examenes; if (info.pdfUrl || info.pdfDataUrl) main.pdf = info.pdfUrl || info.pdfDataUrl; }
     }).catch(function () { /* se pinta igual, solo sin el detalle por examen */ }).then(pintar);
   }
 
