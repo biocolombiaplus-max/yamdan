@@ -1,14 +1,14 @@
 {
   "meta": {
-    "updated": 1796250867271,
+    "updated": 1798064280282,
     "version": 1
   },
   "brand": {
     "name": "Centro Clínico Yamdan C.A.",
     "short": "Yamdan",
     "tagline": "Centro Clínico Yamdan C.A",
-    "logo": "uploads/6e1a56cb61035c3ed97f.webp",
-    "logoHeader": 60,
+    "logo": "uploads/ea66be348193b11a6ac9.webp",
+    "logoHeader": 70,
     "logoHero": 180,
     "logoHeroShow": true,
     "logoHeroAlign": "left",
@@ -21,8 +21,8 @@
     "whatsapp": "584125320880",
     "email": "cciyamdan@gmail.com",
     "address": "Av. Francisco de Loreto Centro Comercial Loreto, Local 8, La Victoria Edo. Aragua",
-    "facebook": "",
-    "instagram": "",
+    "facebook": "Centroclinicoyamdan",
+    "instagram": "@cciyamdan",
     "tiktok": "",
     "rif": "J504473618",
     "legend": "Laboratorio clínico con precisión, ética y calidez humana, contamos con Odontología especializada. "
