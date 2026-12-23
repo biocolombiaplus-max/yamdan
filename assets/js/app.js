@@ -734,7 +734,6 @@
       .concat((d.historial || []).map(function (h) { return { codigo: h.codigo, numeroOrden: h.numeroOrden, fechaOrden: h.fechaOrden, pdf: null, estadoGeneral: null, examenes: null }; }));
     todas.sort(function (a, b) { return String(b.fechaOrden || '').localeCompare(String(a.fechaOrden || '')); });
     var main = todas[0], rest = todas.slice(1);
-    var small = window.matchMedia('(max-width: 760px)').matches;
 
     // Estado por examen (ver estadoGeneral/examenes en resultadosPublicos,
     // publicado por BIOsoft) — "parcial" ocurre cuando algún examen de la
@@ -790,19 +789,34 @@
         .then(function () { b.disabled = false; b.innerHTML = t; });
     }
 
-    var hist = rest.length ? '<div class="bs-hist"><h4>' + icon('calendar') + 'Resultados anteriores</h4>' + rest.map(function (e, i) {
-      return '<div class="bs-hist__row"><div><b>Orden ' + esc(e.numeroOrden || e.codigo) + '</b><span>' + esc(fmtFecha(e.fechaOrden)) + '</span></div>' +
-        '<button type="button" class="btn btn--outline btn--sm" data-h="' + i + '">' + icon('file') + 'Descargar</button></div>';
-    }).join('') + '</div>' : '';
+    // Historial en forma de línea de tiempo (timeline), como en los
+    // portales de los laboratorios grandes: un punto + línea conectora por
+    // cada visita anterior, ya ordenadas de la más reciente a la más
+    // antigua (ver el sort de arriba). El resultado que el paciente
+    // consultó (o el más nuevo de su historial) ya se destaca arriba en
+    // "bs__head" con su propio ícono — aquí solo se marca con una medalla
+    // "Más reciente" para que quede clarísimo cuál es cuál de un vistazo,
+    // sin repetir ese mismo resultado dos veces en la lista.
+    var hist = rest.length ? '<div class="bs-hist"><h4>' + icon('calendar') + 'Historial de resultados</h4><div class="bs-hist__list">' + rest.map(function (e, i) {
+      return '<div class="bs-hist__item"><span class="bs-hist__dot"></span><div class="bs-hist__row">' +
+        '<div class="bs-hist__info"><b>Orden ' + esc(e.numeroOrden || e.codigo) + '</b><span>' + esc(fmtFecha(e.fechaOrden)) + '</span></div>' +
+        '<button type="button" class="btn btn--outline btn--sm" data-h="' + i + '">' + icon('file') + 'Descargar</button></div></div>';
+    }).join('') + '</div></div>' : '';
 
     function pintar() {
+      // Antes había aquí un recuadro grande ("vista previa") que casi
+      // siempre terminaba vacío o con un simple texto diciendo "usa los
+      // botones de arriba" — un PDF real de Firebase Storage es de otro
+      // origen y el navegador no deja mostrarlo embebido de forma
+      // confiable (bug real reportado: "sale un espacio grande que no
+      // carga y confunde"). Se quitó: "Descargar PDF"/"Abrir en pestaña
+      // nueva" ya son el camino directo y sí funcionan siempre.
       openModal('<div class="bs">' +
         '<div class="bs__head"><span class="bs__ok">' + icon('check') + '</span><div><small>Resultado disponible</small><h3>' + esc(d.nombrePaciente || 'Paciente') + '</h3>' +
-        '<p>Orden No. ' + esc(main.numeroOrden || '—') + ' · ' + esc(fmtFecha(main.fechaOrden)) + '</p></div></div>' +
+        '<p>Orden No. ' + esc(main.numeroOrden || '—') + ' · ' + esc(fmtFecha(main.fechaOrden)) + (rest.length ? ' <span class="bs__badge-reciente">★ Más reciente</span>' : '') + '</p></div></div>' +
         estadoHtml(main) +
         '<div class="bs__actions"><button type="button" class="btn btn--accent" id="bsDown">' + icon('file') + 'Descargar PDF</button>' +
         '<button type="button" class="btn btn--ghost" id="bsOpen">' + icon('arrow') + 'Abrir en pestaña nueva</button></div>' +
-        (small ? '' : '<div class="bs__viewer" id="bsViewer"><div class="bs__loading">Cargando resultado…</div></div>') +
         hist +
         '<p class="bs__note">' + icon('lock') + '<span>Resultado validado por bioanalista. Ante cualquier duda, consulte a su médico tratante.</span></p>' +
         '</div>', true);
@@ -817,27 +831,6 @@
         }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
       };
       $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
-      // La vista previa embebida (iframe) solo es confiable con un dataURL
-      // propio (se convierte a un blob: URL del mismo origen — ver
-      // pdfBlobUrl en biosoft.js). Un pdfUrl real de Firebase Storage es de
-      // OTRO origen: el visor nativo del navegador dentro del iframe puede
-      // quedarse cargando para siempre o mostrarse en negro (bug real
-      // reportado: el paciente veía la vista previa "trabada" y pensaba
-      // que algo estaba mal, aunque "Descargar PDF"/"Abrir en pestaña
-      // nueva" sí funcionaran perfecto, porque esos dos son una
-      // navegación directa, no un iframe). Para ese caso se muestra un
-      // mensaje claro en vez de intentar una vista previa que puede
-      // fallar.
-      if (!small) ensurePdf(main).then(function (p) {
-        var v = $('#bsViewer'); if (!v) return;
-        if (p && !/^https?:/i.test(p)) {
-          v.innerHTML = '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfHref(p) + '#view=FitH"></iframe>';
-        } else if (p) {
-          v.innerHTML = '<div class="bs__loading">✅ Tu resultado ya está listo. Usa «Descargar PDF» o «Abrir en pestaña nueva» arriba para verlo.</div>';
-        } else {
-          v.innerHTML = '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
-        }
-      });
     }
 
     // Si el más reciente de todos NO es el que se acaba de consultar (vino
