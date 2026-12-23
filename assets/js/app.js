@@ -760,11 +760,33 @@
     }
     function download(e, b) {
       var t = b.innerHTML; b.disabled = true; b.textContent = 'Cargando…';
+      // Se abre una pestaña en blanco YA MISMO, de forma síncrona dentro
+      // del propio clic — si se abriera después de esperar la respuesta
+      // de Firestore (ensurePdf), Safari/iOS la bloquea por no verla como
+      // un gesto directo del usuario (el mismo motivo por el que "Abrir
+      // en pestaña nueva" ya lo hacía así, más abajo). Si el PDF resulta
+      // ser uno propio (base64, ver el "else"), esta pestaña se cierra
+      // sin usarse y se descarga de verdad con un enlace <a download>.
+      var w = window.open('', '_blank');
       ensurePdf(e).then(function (p) {
         if (!p) throw new Error('sin_pdf');
-        var a = D.createElement('a'); a.href = window.BIOSOFT.pdfHref(p); a.download = fileName(e);
-        D.body.appendChild(a); a.click(); a.remove();
-      }).catch(function () { toast('No se pudo descargar este resultado. Intente de nuevo.', 'err'); })
+        var href = window.BIOSOFT.pdfHref(p);
+        if (/^https?:/i.test(p)) {
+          // Un pdfUrl real de Firebase Storage es de OTRO origen: el
+          // atributo "download" de un <a> lo ignoran todos los
+          // navegadores en ese caso (restricción de seguridad del propio
+          // navegador, no un bug de BIOsoft) — antes esto dejaba al
+          // paciente sin ver nada y sin saber por qué (bug real
+          // reportado: "le doy descargar y no me descarga"). Se abre en
+          // una pestaña nueva en su lugar: el visor de PDF del navegador
+          // siempre trae su propio botón de descarga/compartir.
+          if (w) w.location.href = href; else location.href = href;
+        } else {
+          if (w) w.close();
+          var a = D.createElement('a'); a.href = href; a.download = fileName(e);
+          D.body.appendChild(a); a.click(); a.remove();
+        }
+      }).catch(function () { if (w) w.close(); toast('No se pudo descargar este resultado. Intente de nuevo.', 'err'); })
         .then(function () { b.disabled = false; b.innerHTML = t; });
     }
 
@@ -790,7 +812,8 @@
         var w = window.open('', '_blank');
         ensurePdf(main).then(function (p) {
           if (!p) throw new Error();
-          if (w) w.location.href = window.BIOSOFT.pdfHref(p); else download(main, $('#bsDown'));
+          var href = window.BIOSOFT.pdfHref(p);
+          if (w) w.location.href = href; else location.href = href;
         }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
       };
       $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
