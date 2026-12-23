@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": 1798064321055,
+    "updated": 1798064456278,
     "version": 1
   },
   "brand": {
@@ -67,16 +67,16 @@
       "textAlign": "left",
       "items": [
         {
-          "text": "Resultados en línea 24/7"
-        },
-        {
-          "text": "Toma de muestras a domicilio"
-        },
-        {
           "text": "Control de calidad certificado"
         },
         {
           "text": "Calidad Garantizada"
+        },
+        {
+          "text": "Resultados en línea 24/7"
+        },
+        {
+          "text": "Toma de muestras a domicilio"
         }
       ]
     },
