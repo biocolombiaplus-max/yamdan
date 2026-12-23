@@ -679,6 +679,8 @@
         .catch(function (err) {
           fail(err && err.status === 429
             ? 'El sistema de resultados está recibiendo demasiadas consultas en este momento. Intente más tarde o escríbanos por WhatsApp y se lo enviamos.'
+            : err && err.status === 'timeout'
+            ? 'La consulta está tardando más de lo normal — revise su conexión e intente de nuevo, o escríbanos por WhatsApp y se lo enviamos.'
             : 'No pudimos consultar su resultado en este momento. Intente de nuevo en unos minutos o escríbanos por WhatsApp.');
         })
         .then(function () { btn.disabled = false; btn.classList.remove('loading'); });
@@ -728,11 +730,27 @@
   }
   function showBiosoft(d) {
     // El más reciente de todos (el consultado + su historial) va destacado arriba
-    var todas = [{ codigo: d.codigo, numeroOrden: d.numeroOrden, fechaOrden: d.fechaOrden, pdf: d.pdfDataUrl }]
-      .concat((d.historial || []).map(function (h) { return { codigo: h.codigo, numeroOrden: h.numeroOrden, fechaOrden: h.fechaOrden, pdf: null }; }));
+    var todas = [{ codigo: d.codigo, numeroOrden: d.numeroOrden, fechaOrden: d.fechaOrden, pdf: d.pdfUrl || d.pdfDataUrl, estadoGeneral: d.estadoGeneral, examenes: d.examenes }]
+      .concat((d.historial || []).map(function (h) { return { codigo: h.codigo, numeroOrden: h.numeroOrden, fechaOrden: h.fechaOrden, pdf: null, estadoGeneral: null, examenes: null }; }));
     todas.sort(function (a, b) { return String(b.fechaOrden || '').localeCompare(String(a.fechaOrden || '')); });
     var main = todas[0], rest = todas.slice(1);
-    var small = window.matchMedia('(max-width: 760px)').matches;
+
+    // Estado por examen (ver estadoGeneral/examenes en resultadosPublicos,
+    // publicado por BIOsoft) — "parcial" ocurre cuando algún examen de la
+    // orden (ej. un cultivo) todavía no está validado; el PDF ya lo aclara
+    // adentro, pero mostrarlo también aquí evita que el paciente piense que
+    // le falta algo o que el sitio se equivocó al no traer el resto.
+    function estadoHtml(info) {
+      if (!info.examenes || !info.examenes.length) return '';
+      var esParcial = info.estadoGeneral === 'parcial';
+      var listos = info.examenes.filter(function (ex) { return ex.listo; }).length;
+      var pill = '<div class="bs__estado ' + (esParcial ? 'bs__estado--parcial' : 'bs__estado--completo') + '">' +
+        (esParcial ? '⏳ Resultado parcial — ' + listos + ' de ' + info.examenes.length + ' exámenes listos' : '✅ Resultado completo') + '</div>';
+      var filas = '<div class="bs__examenes">' + info.examenes.map(function (ex) {
+        return '<div class="bs__examen-row ' + (ex.listo ? 'is-listo' : 'is-pendiente') + '"><span>' + esc(ex.nombre || 'Examen') + '</span><span class="tag">' + (ex.listo ? '✅ Listo' : '⏳ En proceso') + '</span></div>';
+      }).join('') + '</div>';
+      return pill + filas;
+    }
 
     function fileName(e) { return 'Resultado-' + (e.numeroOrden || e.codigo) + '.pdf'; }
     function ensurePdf(e) {
@@ -741,42 +759,88 @@
     }
     function download(e, b) {
       var t = b.innerHTML; b.disabled = true; b.textContent = 'Cargando…';
+      // Se abre una pestaña en blanco YA MISMO, de forma síncrona dentro
+      // del propio clic — si se abriera después de esperar la respuesta
+      // de Firestore (ensurePdf), Safari/iOS la bloquea por no verla como
+      // un gesto directo del usuario (el mismo motivo por el que "Abrir
+      // en pestaña nueva" ya lo hacía así, más abajo). Si el PDF resulta
+      // ser uno propio (base64, ver el "else"), esta pestaña se cierra
+      // sin usarse y se descarga de verdad con un enlace <a download>.
+      var w = window.open('', '_blank');
       ensurePdf(e).then(function (p) {
         if (!p) throw new Error('sin_pdf');
-        var a = D.createElement('a'); a.href = window.BIOSOFT.pdfBlobUrl(p); a.download = fileName(e);
-        D.body.appendChild(a); a.click(); a.remove();
-      }).catch(function () { toast('No se pudo descargar este resultado. Intente de nuevo.', 'err'); })
+        var href = window.BIOSOFT.pdfHref(p);
+        if (/^https?:/i.test(p)) {
+          // Un pdfUrl real de Firebase Storage es de OTRO origen: el
+          // atributo "download" de un <a> lo ignoran todos los
+          // navegadores en ese caso (restricción de seguridad del propio
+          // navegador, no un bug de BIOsoft) — antes esto dejaba al
+          // paciente sin ver nada y sin saber por qué (bug real
+          // reportado: "le doy descargar y no me descarga"). Se abre en
+          // una pestaña nueva en su lugar: el visor de PDF del navegador
+          // siempre trae su propio botón de descarga/compartir.
+          if (w) w.location.href = href; else location.href = href;
+        } else {
+          if (w) w.close();
+          var a = D.createElement('a'); a.href = href; a.download = fileName(e);
+          D.body.appendChild(a); a.click(); a.remove();
+        }
+      }).catch(function () { if (w) w.close(); toast('No se pudo descargar este resultado. Intente de nuevo.', 'err'); })
         .then(function () { b.disabled = false; b.innerHTML = t; });
     }
 
-    var hist = rest.length ? '<div class="bs-hist"><h4>' + icon('calendar') + 'Resultados anteriores</h4>' + rest.map(function (e, i) {
-      return '<div class="bs-hist__row"><div><b>Orden ' + esc(e.numeroOrden || e.codigo) + '</b><span>' + esc(fmtFecha(e.fechaOrden)) + '</span></div>' +
-        '<button type="button" class="btn btn--outline btn--sm" data-h="' + i + '">' + icon('file') + 'Descargar</button></div>';
-    }).join('') + '</div>' : '';
+    // Historial en forma de línea de tiempo (timeline), como en los
+    // portales de los laboratorios grandes: un punto + línea conectora por
+    // cada visita anterior, ya ordenadas de la más reciente a la más
+    // antigua (ver el sort de arriba). El resultado que el paciente
+    // consultó (o el más nuevo de su historial) ya se destaca arriba en
+    // "bs__head" con su propio ícono — aquí solo se marca con una medalla
+    // "Más reciente" para que quede clarísimo cuál es cuál de un vistazo,
+    // sin repetir ese mismo resultado dos veces en la lista.
+    var hist = rest.length ? '<div class="bs-hist"><h4>' + icon('calendar') + 'Historial de resultados</h4><div class="bs-hist__list">' + rest.map(function (e, i) {
+      return '<div class="bs-hist__item"><span class="bs-hist__dot"></span><div class="bs-hist__row">' +
+        '<div class="bs-hist__info"><b>Orden ' + esc(e.numeroOrden || e.codigo) + '</b><span>' + esc(fmtFecha(e.fechaOrden)) + '</span></div>' +
+        '<button type="button" class="btn btn--outline btn--sm" data-h="' + i + '">' + icon('file') + 'Descargar</button></div></div>';
+    }).join('') + '</div></div>' : '';
 
-    openModal('<div class="bs">' +
-      '<div class="bs__head"><span class="bs__ok">' + icon('check') + '</span><div><small>Resultado disponible</small><h3>' + esc(d.nombrePaciente || 'Paciente') + '</h3>' +
-      '<p>Orden No. ' + esc(main.numeroOrden || '—') + ' · ' + esc(fmtFecha(main.fechaOrden)) + '</p></div></div>' +
-      '<div class="bs__actions"><button type="button" class="btn btn--accent" id="bsDown">' + icon('file') + 'Descargar PDF</button>' +
-      '<button type="button" class="btn btn--ghost" id="bsOpen">' + icon('arrow') + 'Abrir en pestaña nueva</button></div>' +
-      (small ? '' : '<div class="bs__viewer" id="bsViewer"><div class="bs__loading">Cargando resultado…</div></div>') +
-      hist +
-      '<p class="bs__note">' + icon('lock') + '<span>Resultado validado por bioanalista. Ante cualquier duda, consulte a su médico tratante.</span></p>' +
-      '</div>', true);
+    function pintar() {
+      // Antes había aquí un recuadro grande ("vista previa") que casi
+      // siempre terminaba vacío o con un simple texto diciendo "usa los
+      // botones de arriba" — un PDF real de Firebase Storage es de otro
+      // origen y el navegador no deja mostrarlo embebido de forma
+      // confiable (bug real reportado: "sale un espacio grande que no
+      // carga y confunde"). Se quitó: "Descargar PDF"/"Abrir en pestaña
+      // nueva" ya son el camino directo y sí funcionan siempre.
+      openModal('<div class="bs">' +
+        '<div class="bs__head"><span class="bs__ok">' + icon('check') + '</span><div><small>Resultado disponible</small><h3>' + esc(d.nombrePaciente || 'Paciente') + '</h3>' +
+        '<p>Orden No. ' + esc(main.numeroOrden || '—') + ' · ' + esc(fmtFecha(main.fechaOrden)) + (rest.length ? ' <span class="bs__badge-reciente">★ Más reciente</span>' : '') + '</p></div></div>' +
+        estadoHtml(main) +
+        '<div class="bs__actions"><button type="button" class="btn btn--accent" id="bsDown">' + icon('file') + 'Descargar PDF</button>' +
+        '<button type="button" class="btn btn--ghost" id="bsOpen">' + icon('arrow') + 'Abrir en pestaña nueva</button></div>' +
+        hist +
+        '<p class="bs__note">' + icon('lock') + '<span>Resultado validado por bioanalista. Ante cualquier duda, consulte a su médico tratante.</span></p>' +
+        '</div>', true);
 
-    $('#bsDown').onclick = function () { download(main, this); };
-    $('#bsOpen').onclick = function () {
-      var w = window.open('', '_blank');
-      ensurePdf(main).then(function (p) {
-        if (!p) throw new Error();
-        if (w) w.location.href = window.BIOSOFT.pdfBlobUrl(p); else download(main, $('#bsDown'));
-      }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
-    };
-    $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
-    if (!small) ensurePdf(main).then(function (p) {
-      var v = $('#bsViewer'); if (!v) return;
-      v.innerHTML = p ? '<iframe title="Resultado del paciente" src="' + window.BIOSOFT.pdfBlobUrl(p) + '#view=FitH"></iframe>' : '<div class="bs__loading">Use el botón «Descargar PDF» para ver su resultado.</div>';
-    });
+      $('#bsDown').onclick = function () { download(main, this); };
+      $('#bsOpen').onclick = function () {
+        var w = window.open('', '_blank');
+        ensurePdf(main).then(function (p) {
+          if (!p) throw new Error();
+          var href = window.BIOSOFT.pdfHref(p);
+          if (w) w.location.href = href; else location.href = href;
+        }).catch(function () { if (w) w.close(); toast('No se pudo abrir el resultado.', 'err'); });
+      };
+      $$('[data-h]', $('#modalBody')).forEach(function (b) { b.onclick = function () { download(rest[+b.getAttribute('data-h')], b); }; });
+    }
+
+    // Si el más reciente de todos NO es el que se acaba de consultar (vino
+    // del historial, sin estadoGeneral/examenes todavía), se completa con
+    // UNA lectura puntual más por su propio código antes de pintar — nunca
+    // bloquea el resultado si falla, solo se queda sin el detalle por examen.
+    if (main.examenes || main.codigo === d.codigo) { pintar(); return; }
+    window.BIOSOFT.getInfo(main.codigo).then(function (info) {
+      if (info) { main.estadoGeneral = info.estadoGeneral; main.examenes = info.examenes; if (info.pdfUrl || info.pdfDataUrl) main.pdf = info.pdfUrl || info.pdfDataUrl; }
+    }).catch(function () { /* se pinta igual, solo sin el detalle por examen */ }).then(pintar);
   }
 
   function showFrame(url, patient) {
