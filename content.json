@@ -10,7 +10,7 @@
     "logo": "uploads/ea66be348193b11a6ac9.webp",
     "logoHeader": 70,
     "logoHero": 180,
-    "logoHeroShow": true,
+    "logoHeroShow": false,
     "logoHeroAlign": "left",
     "logoHeroPos": "side",
     "logoHeroCard": true,
@@ -56,9 +56,9 @@
   "sections": {
     "hero": {
       "visible": true,
-      "eyebrow": "COMPROMETIDOS CON TU SALUD...",
-      "title": "Diagnósticos precisos, atención cercana y resultados en línea\n\n\n\nResultados Confiables · Atención Humana",
-      "subtitle": "En el Centro Clínico Yamdan combinamos tecnología moderna, bioanalistas calificados y un trato humano para cuidar de usted y de su familia, donde cada resultado y cada número es verificado, validado y auditado.",
+      "eyebrow": "COMPROMETIDOS CON TU SALUD",
+      "title": "Diagnósticos precisos, con la cercanía y calidez que usted merece",
+      "subtitle": "Tecnología moderna, bioanalistas calificados y un trato humano — cada resultado, verificado y auditado.",
       "cta1": "Consultar Resultados",
       "cta2": "Agendar por WhatsApp",
       "image": "uploads/e5e172ae33cdef19a48c.webp",
