@@ -175,6 +175,11 @@ p { margin: 0; }
 .hero__bg { transform: scale(1.06); animation: heroZoom 18s ease-out forwards; }
 @keyframes heroZoom { to { transform: scale(1); } }
 .hero__ov { background: linear-gradient(100deg, var(--primary-2) 0%, color-mix(in oklab, var(--primary) 85%, transparent) 45%, color-mix(in oklab, var(--primary) 40%, transparent) 100%); }
+/* Con foto de fondo, una zona clara de la foto (ej. paredes blancas de
+   un consultorio) puede dejar el texto blanco con poco contraste aunque
+   el overlay ya esté puesto — esta sombra lo mantiene siempre legible,
+   sin depender de qué tan clara sea la foto de cada laboratorio. */
+.hero--bg .h1, .hero--bg .hero__sub { text-shadow: 0 2px 18px rgba(0, 0, 0, .4), 0 1px 4px rgba(0, 0, 0, .35); }
 .hero__mesh { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(600px 420px at 88% 18%, color-mix(in oklab, var(--accent) 45%, transparent), transparent 70%),
               radial-gradient(520px 380px at 8% 92%, rgba(90, 169, 255, .22), transparent 70%); }
@@ -202,7 +207,7 @@ p { margin: 0; }
 .hero__logo--center { justify-content: center; }
 .hero__logo--right { justify-content: flex-end; }
 .hero__logo img { display: block; width: auto; max-width: 100%; aspect-ratio: auto 1200 / 383; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .25)); }
-.hero__logo--card img { background: #fff; padding: 14px 20px; border-radius: 20px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .5); filter: none; box-sizing: content-box; max-width: calc(100% - 40px); }
+.hero__logo--card img { background: linear-gradient(160deg, #fff, #f4f6fa); padding: 14px 22px; border-radius: 18px; box-shadow: 0 24px 54px -20px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .5) inset; filter: none; box-sizing: content-box; max-width: calc(100% - 40px); }
 .hero__logo-fallback { display: inline-flex; align-items: center; gap: .18em; font-size: var(--s); line-height: 1; }
 .hero__logo-fallback > span:last-child { display: grid; font-size: .22em; line-height: 1.15; }
 .hero__logo-fallback strong { font-size: 1.15em; font-weight: 800; }
